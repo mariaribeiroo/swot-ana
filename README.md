@@ -2,9 +2,18 @@
 
 **Maria Fernanda Soares Ribeiro · Engenharia Ambiental · Universidade de Brasília**
 
-Amostra adaptada da etapa de compatibilização do TCC sobre curvas-chave na Amazônia. O programa associa cada passagem do satélite SWOT às médias diárias de uma estação da ANA e registra quais observações têm dados suficientes para comparar os modelos com e sem declividade.
+Como relacionar uma passagem do satélite SWOT a uma medição de vazão em um rio amazônico? O script associa a elevação e a declividade da superfície da água às médias diárias de uma estação da ANA. Cada linha mantém a identificação da observação original, inclusive quando falta uma medição de campo.
 
-Os dados de exemplo são **fictícios**. As funções de leitura do SWOT e associação temporal vêm do trabalho original. A entrada da ANA foi simplificada para um CSV diário. A demonstração cobre o pareamento, sem ajuste de curvas ou reprodução dos resultados das 16 estações.
+## Da observação à curva-chave
+
+Uma curva-chave relaciona o nível do rio à vazão. A pesquisa comparou dois modelos em 16 estações da ANA distribuídas por sete rios da bacia Amazônica, com dados de 2023 a 2026.
+
+- **Sem declividade** · Q = a(h − h₀)ᵇ
+- **Com declividade** · Q = a(h − h₀)ᵇ Sᶜ
+
+Q representa a vazão, h a elevação da água e S a declividade da superfície. Os parâmetros a, h₀, b e c são ajustados para cada estação.
+
+Este repositório demonstra a preparação dos pares de dados com **registros fictícios**. A leitura do SWOT e o pareamento foram adaptados do código da pesquisa. A entrada da ANA foi simplificada para um CSV diário. O exemplo termina antes do ajuste das curvas e da análise física dos rios.
 
 ## Execução
 
@@ -40,3 +49,13 @@ python pareamento.py --swot trecho.csv --ana estacao.csv --saida analise
 ```
 
 Os CSVs de saída são substituídos a cada execução na mesma pasta.
+
+## Características físicas e comportamento dos rios
+
+Na pesquisa completa, os erros foram analisados em conjunto com a área de drenagem a montante, a largura mediana do trecho observada pelo SWOT e a variação diária da vazão. A área de drenagem caracteriza a bacia que contribui para a estação. A largura descreve a superfície de água observada pelo satélite.
+
+Em Feijó e Porto Walter, a vazão variou mais rapidamente do que no canal principal do Solimões–Amazonas. Nesses casos, a média diária pode representar mal a vazão no instante da passagem. Em Boa Vista e Caracaraí, dois trechos largos do rio Branco apresentaram erros diferentes. A largura, isoladamente, não explica o desempenho.
+
+## Finalidade da pesquisa
+
+O estudo buscou identificar em quais condições as observações do SWOT podem complementar o monitoramento da vazão em rios amazônicos com poucas medições de campo. O trabalho integrou a iniciação científica e o trabalho de conclusão de curso em Engenharia Ambiental na Universidade de Brasília.
